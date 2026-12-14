@@ -16,6 +16,16 @@ fetch("vapen.json")
         resultat.textContent = "Klarte ikkje å hente våpena.";
     });
 
+// Bruk det same vindauget for alle bileta
+function visDetaljar(vapen) {
+    let stortBilete = document.getElementById("stortBilete");
+    stortBilete.src = vapen.bilete;
+    stortBilete.alt = vapen.name + " i Counter-Strike 2";
+    document.getElementById("vapenNamn").textContent = vapen.name;
+    document.getElementById("vapenInfo").textContent = vapen.type + " · Pris i spelet: $" + vapen.price;
+    document.getElementById("detaljar").showModal();
+}
+
 function visVapen() {
     liste.innerHTML = "";
     let soketekst = sok.value.toLowerCase().trim();
@@ -37,7 +47,15 @@ function visVapen() {
             bilete.alt = vapen.name + " i Counter-Strike 2";
             info.textContent = vapen.type + " · $" + vapen.price;
 
-            kort.append(namn, bilete, info);
+            // Ein knapp gjer at biletet også kan opnast med tastaturet
+            let knapp = document.createElement("button");
+            knapp.setAttribute("aria-label", "Vis større bilete av " + vapen.name);
+            knapp.append(bilete);
+            knapp.addEventListener("click", function () {
+                visDetaljar(vapen);
+            });
+
+            kort.append(namn, knapp, info);
             liste.append(kort);
             tal++;
         }
@@ -51,3 +69,10 @@ function visVapen() {
 
 sok.addEventListener("input", visVapen);
 type.addEventListener("change", visVapen);
+
+document.getElementById("nullstill").addEventListener("click", function () {
+    sok.value = "";
+    type.value = "";
+    visVapen();
+    sok.focus();
+});

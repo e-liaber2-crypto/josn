@@ -14,6 +14,8 @@
     </header>
 
     <main>
+        <p class="intro">Søk på namn eller vel ein våpentype for å sjå prisane i spelet.
+            Trykk på eit bilete for å sjå det i større format.</p>
         <div class="filter">
             <div>
                 <label for="sok">Søk etter våpen</label>
@@ -32,11 +34,21 @@
                     <option>Machine Gun</option>
                 </select>
             </div>
+            <button id="nullstill">Nullstill</button>
         </div>
 
         <h2 id="resultat" aria-live="polite">Lastar våpen...</h2>
         <div id="vapenListe"></div>
     </main>
+
+    <dialog id="detaljar" aria-labelledby="vapenNamn">
+        <h2 id="vapenNamn"></h2>
+        <img id="stortBilete" alt="">
+        <p id="vapenInfo"></p>
+        <form method="dialog">
+            <button>Lukk</button>
+        </form>
+    </dialog>
 
     <footer>CS Guns · Skuleprosjekt 2026 · Spelbilete frå Valve</footer>
 </body>
