@@ -94,3 +94,58 @@ p {
         flex-direction: column;
     }
 }
+
+.intro {
+    margin: 0 0 22px;
+    line-height: 1.5;
+}
+
+button {
+    cursor: pointer;
+    background-color: orange;
+    color: #121820;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#nullstill {
+    align-self: flex-end;
+}
+
+article button {
+    width: 100%;
+    padding: 0;
+    background: none;
+    cursor: zoom-in;
+}
+
+button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 2px;
+}
+
+dialog {
+    width: 80%;
+    max-width: 550px;
+    text-align: center;
+    background-color: #202a36;
+    color: white;
+    border: 2px solid orange;
+    border-radius: 10px;
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+dialog img {
+    height: auto;
+    max-height: 50vh;
+}
+
+dialog p {
+    margin-bottom: 20px;
+}
