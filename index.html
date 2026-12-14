@@ -1,47 +1,73 @@
-
-<!DOCTYPE html>
-<html lang="no">
+<!doctype html>
+<html lang="nn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CS Guns</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="Script.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CS Guns – Våpenarkiv for Counter-Strike 2</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="Script.js" defer></script>
 </head>
-
 <body>
-
-    <header>
-        <h1>CS Guns</h1>
-    </header>
-
-    <main>
-        <h2>Welcome to the CS Guns website</h2>
-        <p>Explore all the weapons in Counter-Strike 2.</p>
-
-        <section>
-            <h2>About Us</h2>
-            <p>
-                This website contains information about
-                weapons in Counter-Strike 2.
-                You can search for weapons and see their prices.
-            </p>
-        </section>
-
-        <section>
-            <h2>Weapon Database</h2>
-
-            <label for="sok">Søk etter våpen:</label>
-            <input type="search" id="sok"
-                   placeholder="Søk etter våpen...">
-
-            <div id="vapenListe"></div>
-        </section>
-    </main>
-
-    <footer>
-        <p>CS Guns - School Project 2026</p>
-    </footer>
-
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1Z"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap top">
+      <a href="./" class="logo" aria-label="CS Guns">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 0v10m0 12v10M0 16h10m12 0h10"/><circle cx="16" cy="16" r="1"/></svg>
+        CS<span>GUNS</span>
+      </a>
+      <nav aria-label="Visning">
+        <button id="alle" aria-pressed="true"><svg><use href="#grid"/></svg>Alle våpen</button>
+        <button id="favorittar" aria-pressed="false"><svg><use href="#star"/></svg>Favorittar <span id="tal">0</span></button>
+      </nav>
+      <label for="sok" class="search">
+        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input id="sok" aria-label="Søk etter våpen" type="search" placeholder="Søk etter våpen…">
+      </label>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-label="Utvalde våpen">
+      <div class="intro">
+        <strong>COUNTER-STRIKE 2</strong>
+        <h1>VÅPENARKIV<span>.</span></h1>
+        <p id="info"></p>
+      </div>
+      <div class="art"><img id="utvald" alt=""></div>
+      <div class="controls">
+        <b id="namn" aria-live="polite"></b>
+        <button aria-label="Førre våpen" id="prev"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button aria-label="Neste våpen" id="next"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </section>
+    <div class="tools">
+      <div id="kategoriar" role="group" aria-label="Kategori"></div>
+      <select id="sort" aria-label="Sorter våpen">
+        <option value="standard">Standard</option>
+        <option value="stig">Lågaste pris</option>
+        <option value="fall">Høgaste pris</option>
+        <option value="az">Namn A–Å</option>
+      </select>
+    </div>
+    <div class="heading">
+      <h2 id="tittel">Alle våpen</h2>
+      <span id="resultat" role="status"></span>
+    </div>
+    <div id="vapenListe">Lastar våpen…</div>
+    <div id="tom" hidden><p></p><button>Vis alle våpen</button></div>
+    <template id="kort">
+      <article>
+        <div class="meta">
+          <small></small>
+          <button aria-pressed="false"><svg><use href="#star"/></svg></button>
+        </div>
+        <img alt="" loading="lazy">
+        <div class="detaljar"><h3></h3><b></b></div>
+      </article>
+    </template>
+  </main>
+  <footer class="wrap">CS Guns · Skuleprosjekt 2026 · Spelbilete © Valve via <a href="https://github.com/ByMykel/CSGO-API">CSGO-API</a></footer>
 </body>
 </html>

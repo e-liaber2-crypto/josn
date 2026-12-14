@@ -1,142 +1,122 @@
-
-/* Heile nettsida */
-body {
-    background-color: #121820;
-    color: white;
-    font-family: Arial, sans-serif;
-    margin: 0;
+:root {
+  color-scheme: dark;
+  --orange: #ff9e27;
+  --line: #303b49;
+  --muted: #b2bfce;
 }
+* { box-sizing: border-box }
+body { margin: 0; background: #10151d; color: #f5f7fa; font: 16px Arial, sans-serif }
+.wrap { width: min(1200px, 92%); margin: auto }
+button, input, select { font: inherit; color: inherit; background: none; border: none }
+button, select { cursor: pointer; font-size: 14px; font-weight: bold }
+button { display: inline-flex; align-items: center; justify-content: center; gap: 9px }
+button:hover, a:hover { color: var(--orange) }
+:focus-visible { outline: 3px solid #83ceff; outline-offset: 2px }
+svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round }
+.symbols { position: absolute; width: 0; height: 0 }
+header { background: #151c26; border-bottom: 1px solid var(--line) }
+.top, nav, .search, .logo, .tools, .heading, .meta, .detaljar, .controls { display: flex; align-items: center }
+.top { min-height: 76px; gap: 6% }
+.logo { text-decoration: none; color: white; font: italic 1000 25px Arial,sans-serif; letter-spacing: -1px }
+.logo svg { width: 33px; height: 33px; margin-right: 10px; stroke-width: 3 }
+.logo svg, .logo span, h1 span, strong, .detaljar b { color: var(--orange) }
+nav { align-self: stretch; gap: 24px }
+nav button { height: 100%; color: var(--muted); border-bottom: 3px solid transparent; padding: 3px 2px 0 }
+nav button[aria-pressed=true] { color: var(--orange); border-color: currentColor }
+#tal, #resultat { background: #293442; color: #d9e3eb; padding: 4px 8px; border-radius: 5px; font: bold 13px monospace }
+.search { margin-left: auto; background: #0f151d; color: var(--muted); border: 1px solid var(--line); border-radius: 7px; padding: 0 13px; gap: 9px; width: min(30%,320px) }
+.search:focus-within { border-color: var(--orange) }
+input { width: 100%; min-width: 0; height: 41px; font-size: 15px; color: white }
+input::placeholder { color: #9daabc }
 
-/* Overskrifta */
-header {
-    background-color: #202a36;
-    padding: 25px;
-    text-align: center;
-    border-bottom: 3px solid orange;
+/* Banner */
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: center; min-height: 260px; padding: 4%;
+  margin: 30px 0; border-radius: 12px; border: 1px solid #364354;
+  background: radial-gradient(ellipse at 73% 40%, #455667, transparent 54%), linear-gradient(115deg,#212d3c,#161e2a);
 }
-
-h1 {
-    color: orange;
-    font-size: 38px;
-    margin: 0;
+.hero::before, .art::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
 }
-
-/* Hovudinnhald */
-main {
-    max-width: 1200px;
-    margin: auto;
-    padding: 25px;
+.hero::before {
+  background-image: linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(90deg,transparent,black);
 }
-
-h2 {
-    color: orange;
+.art { position: absolute; inset: 0 5% 0 49%; z-index: -1; display: grid; place-items: center }
+.art::before {
+  inset: 0 17%; transform: skew(-28deg);
+  background: linear-gradient(90deg,#ffa12b 64%,transparent 64% 68%,#ff9220 68% 81%,transparent 81% 85%,#ff922080 85% 90%,transparent 90%);
 }
+.art img { position: absolute; width: 90%; max-width: 490px; transform: rotate(-18deg); filter: drop-shadow(0 18px 10px #0009) brightness(1.17) }
+strong { display: flex; align-items: center; gap: 12px; font: bold 14px monospace; letter-spacing: 2px }
+strong::before { content: ""; width: 30px; height: 3px; background: currentColor }
+h1 { font: italic 1000 clamp(38px,5vw,70px)/1 Arial,sans-serif; letter-spacing: -.055em; margin: 17px 0 }
+#info { color: #c3cfdc; margin: 0; white-space: pre; font-size: 17px }
+.controls { position: absolute; right: 18px; bottom: 16px; gap: 6px }
+.controls b { margin-right: 8px; text-shadow: 0 1px 5px #000 }
+.controls button { background: #111924dc; border: 1px solid #ffffff40; border-radius: 6px; width: 36px; height: 36px }
 
-section {
-    margin-bottom: 35px;
+/* Filter og kort */
+.tools, .meta, .detaljar { justify-content: space-between }
+.tools, #kategoriar { display: flex; flex-wrap: wrap; gap: 8px }
+#kategoriar button, select, #tom button { border: 1px solid var(--line); background: #1a222e; padding: 12px 16px; border-radius: 7px }
+#kategoriar button[aria-pressed=true], #tom button { background: var(--orange); color: #141922 }
+.heading { gap: 12px; margin: 30px 0 18px }
+h2 { margin: 0; font-size: 24px }
+#vapenListe { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px }
+article {
+  min-width: 0; border: 1px solid var(--line); border-radius: 10px;
+  background: radial-gradient(ellipse at 50% 45%,#304052,transparent 72%),#1b2430;
+  transition: border-color .2s;
 }
+article:hover { border-color: var(--orange) }
+.meta { padding: 7px 7px 0 18px }
+small { color: #bac7d6; font: bold 12px monospace; text-transform: uppercase; letter-spacing: 1px }
+.meta button { width: 40px; height: 40px; color: var(--muted) }
+.meta button:hover, .meta button[aria-pressed=true] { color: var(--orange) }
+.meta button[aria-pressed=true] svg { fill: currentColor }
+article img { display: block; width: 100%; height: 148px; object-fit: contain; transform: scale(1.14); pointer-events: none; filter: drop-shadow(0 10px 6px #0007) brightness(1.16) }
+.detaljar { border-top: 1px solid var(--line); background: #141c27aa; border-radius: 0 0 10px 10px; padding: 16px 18px }
+h3 { font-size: 19px; margin: 0 }
+.detaljar b { font: bold 17px monospace }
+#tom { padding: 45px 0; text-align: center }
+footer.wrap { border-top: 1px solid var(--line); margin-top: 40px; padding: 24px 0; color: var(--muted); font-size: 14px }
+footer a { color: inherit }
 
-/* Søkefeltet */
-#sok {
-    width: 100%;
-    max-width: 500px;
-    padding: 12px;
-    background-color: #202a36;
-    color: white;
-    border: 2px solid orange;
-    border-radius: 8px;
-    font-size: 16px;
-    margin-top: 10px;
-    box-sizing: border-box;
+@media(max-width:1050px) {
+  #vapenListe { grid-template-columns: repeat(3,1fr) }
+  .top { gap: 3% }
+  .hero { min-height: 220px }
 }
-
-#sok:focus {
-    outline: 2px solid white;
+@media(max-width:800px) {
+  #vapenListe { grid-template-columns: repeat(2,1fr); gap: 10px }
+  .top { flex-wrap: wrap; padding: 12px 0 0 }
+  nav { order: 3; height: 52px }
+  .search { width: 48% }
+  .hero { margin: 16px 0 }
+  .art { right: 0 }
+  #kategoriar button, select { padding: 10px; font-size: 13px }
 }
-
-/* Plassering av våpena */
-#vapenListe {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-    margin-top: 30px;
-}
-
-/* Våpenkorta */
-.vapen {
-    background-color: #202a36;
-    padding: 20px;
-    border-radius: 10px;
-    text-align: center;
-    border: 1px solid #354353;
-    transition: 0.2s;
-}
-
-/* Effekt når musa er over kortet */
-.vapen:hover {
-    border-color: orange;
-    transform: translateY(-4px);
-}
-
-/* Våpenbileta */
-.vapen img {
-    width: 100%;
-    height: 180px;
-    object-fit: contain;
-}
-
-/* Våpennamn */
-.vapen h2 {
-    color: orange;
-    font-size: 22px;
-}
-
-/* Informasjon */
-.vapen p {
-    color: #d1d5db;
-    font-size: 15px;
-}
-
-/* Botntekst */
-footer {
-    background-color: #202a36;
-    text-align: center;
-    padding: 20px;
-    margin-top: 40px;
-}
-
-
-/* Seksjonane kjem under kvarandre */
-#vapenListe {
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-    margin-top: 30px;
-}
-
-/* Kvar våpenkategori */
-.kategori {
-    width: 100%;
-}
-
-/* Overskrifter */
-.kategori h2 {
-    color: orange;
-    border-bottom: 2px solid orange;
-    padding-bottom: 10px;
-    margin-bottom: 20px;
-}
-
-/* Våpena ligg ved sida av kvarandre */
-.vapenGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-}
-
-/* Mobiltilpassing */
-@media (max-width: 600px) {
-    .vapenGrid {
-        grid-template-columns: 1fr;
-    }
+@media(max-width:620px) {
+  .hero { min-height: 300px; align-items: flex-start; padding: 20px }
+  .art { inset: 115px 0 0; overflow: hidden }
+  .art img { width: 72%; max-width: 315px }
+  .art::before { inset: 0 25% }
+  .controls { right: 8px; bottom: 8px }
+  .controls b { background: #10151dda; border-radius: 4px; padding: 5px }
+  h1 { font-size: 34px; margin: 8px 0 }
+  strong { font-size: 11px }
+  #info { font-size: 14px }
+  .logo { font-size: 19px }
+  .logo svg { width: 25px; margin-right: 6px }
+  input { font-size: 16px }
+  .search { padding: 0 7px; width: 55% }
+  .heading { margin: 20px 0 12px }
+  .meta { padding: 2px 0 0 9px }
+  small { font-size: 10px; letter-spacing: 0 }
+  article img { height: 98px; transform: none }
+  .detaljar { flex-wrap: wrap; gap: 5px; padding: 11px 9px }
+  h3, .detaljar b { font-size: 14px }
 }
