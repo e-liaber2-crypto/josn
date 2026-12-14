@@ -1,11 +1,11 @@
 let alleVapen = [];
 
 const sok = document.getElementById("sok");
-const type = document.getElementById("type");
+const type = document.getElementById("type"); 
 const liste = document.getElementById("vapenListe");
 const resultat = document.getElementById("resultat");
 
-// Hent våpena frå JSON-fila når sida opnar
+
 fetch("vapen.json")
     .then(svar => svar.json())
     .then(data => {
@@ -16,7 +16,7 @@ fetch("vapen.json")
         resultat.textContent = "Klarte ikkje å hente våpena.";
     });
 
-// Bruk det same vindauget for alle bileta
+
 function visDetaljar(vapen) {
     let stortBilete = document.getElementById("stortBilete");
     stortBilete.src = vapen.bilete;
@@ -33,7 +33,7 @@ function visVapen() {
 
     for (let vapen of alleVapen) {
         let rettNamn = vapen.name.toLowerCase().includes(soketekst);
-        // Tom verdi betyr at brukaren har valt alle typar
+        
         let rettType = type.value === "" || type.value === vapen.type;
 
         if (rettNamn && rettType) {
@@ -47,7 +47,7 @@ function visVapen() {
             bilete.alt = vapen.name + " i Counter-Strike 2";
             info.textContent = vapen.type + " · $" + vapen.price;
 
-            // Ein knapp gjer at biletet også kan opnast med tastaturet
+
             let knapp = document.createElement("button");
             knapp.setAttribute("aria-label", "Vis større bilete av " + vapen.name);
             knapp.append(bilete);
