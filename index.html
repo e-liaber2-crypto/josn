@@ -1,6 +1,5 @@
-
 <!DOCTYPE html>
-<html lang="no">
+<html lang="nn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,40 +7,37 @@
     <link rel="stylesheet" href="style.css">
     <script src="Script.js" defer></script>
 </head>
-
 <body>
-
     <header>
         <h1>CS Guns</h1>
+        <p>Våpen og prisar i Counter-Strike 2</p>
     </header>
 
     <main>
-        <h2>Welcome to the CS Guns website</h2>
-        <p>Explore all the weapons in Counter-Strike 2.</p>
+        <div class="filter">
+            <div>
+                <label for="sok">Søk etter våpen</label>
+                <input type="search" id="sok" placeholder="Til dømes AK-47">
+            </div>
 
-        <section>
-            <h2>About Us</h2>
-            <p>
-                This website contains information about
-                weapons in Counter-Strike 2.
-                You can search for weapons and see their prices.
-            </p>
-        </section>
+            <div>
+                <label for="type">Våpentype</label>
+                <select id="type">
+                    <option value="">Alle typar</option>
+                    <option>Assault Rifle</option>
+                    <option>Pistol</option>
+                    <option>Sniper Rifle</option>
+                    <option>SMG</option>
+                    <option>Shotgun</option>
+                    <option>Machine Gun</option>
+                </select>
+            </div>
+        </div>
 
-        <section>
-            <h2>Weapon Database</h2>
-
-            <label for="sok">Søk etter våpen:</label>
-            <input type="search" id="sok"
-                   placeholder="Søk etter våpen...">
-
-            <div id="vapenListe"></div>
-        </section>
+        <h2 id="resultat" aria-live="polite">Lastar våpen...</h2>
+        <div id="vapenListe"></div>
     </main>
 
-    <footer>
-        <p>CS Guns - School Project 2026</p>
-    </footer>
-
+    <footer>CS Guns · Skuleprosjekt 2026 · Spelbilete frå Valve</footer>
 </body>
 </html>

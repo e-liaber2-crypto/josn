@@ -1,79 +1,53 @@
-
 let alleVapen = [];
 
-// Hentar alle våpena frå JSON-fila
+const sok = document.getElementById("sok");
+const type = document.getElementById("type");
+const liste = document.getElementById("vapenListe");
+const resultat = document.getElementById("resultat");
+
+// Hent våpena frå JSON-fila når sida opnar
 fetch("vapen.json")
-    .then(response => response.json())
+    .then(svar => svar.json())
     .then(data => {
         alleVapen = data;
-        visVapen(alleVapen);
+        visVapen();
+    })
+    .catch(() => {
+        resultat.textContent = "Klarte ikkje å hente våpena.";
     });
 
-// Funksjonen som viser våpena på nettsida
-function visVapen(vapen) {
-    const liste = document.getElementById("vapenListe");
-
+function visVapen() {
     liste.innerHTML = "";
+    let soketekst = sok.value.toLowerCase().trim();
+    let tal = 0;
 
-    // Alle kategoriane frå JSON-fila
-    const kategoriar = [
-        "Assault Rifle",
-        "Pistol",
-        "Sniper Rifle",
-        "SMG",
-        "Shotgun",
-        "Machine Gun"
-    ];
+    for (let vapen of alleVapen) {
+        let rettNamn = vapen.name.toLowerCase().includes(soketekst);
+        // Tom verdi betyr at brukaren har valt alle typar
+        let rettType = type.value === "" || type.value === vapen.type;
 
-    // Går gjennom kvar kategori
-    kategoriar.forEach(kategori => {
+        if (rettNamn && rettType) {
+            let kort = document.createElement("article");
+            let namn = document.createElement("h3");
+            let bilete = document.createElement("img");
+            let info = document.createElement("p");
 
-        // Finn våpena som høyrer til kategorien
-        let filtrert = vapen.filter(v => v.type === kategori);
+            namn.textContent = vapen.name;
+            bilete.src = vapen.bilete;
+            bilete.alt = vapen.name + " i Counter-Strike 2";
+            info.textContent = vapen.type + " · $" + vapen.price;
 
-        // Hoppar over kategoriar utan våpen
-        if (filtrert.length === 0) {
-            return;
+            kort.append(namn, bilete, info);
+            liste.append(kort);
+            tal++;
         }
+    }
 
-        // Lagar ein ny seksjon
-        const seksjon = document.createElement("section");
-        seksjon.className = "kategori";
-
-        seksjon.innerHTML = `<h2>${kategori}</h2>`;
-
-        // Lagar eit område for våpenkorta
-        const rutenett = document.createElement("div");
-        rutenett.className = "vapenGrid";
-
-        // Legg våpena inn i riktig seksjon
-        filtrert.forEach(v => {
-            rutenett.innerHTML += `
-                <article class="vapen">
-                    <h3>${v.name}</h3>
-                    <p>Type: ${v.type}</p>
-                    <p>Pris: $${v.price}</p>
-                    ${v.bilete ? `<img src="${v.bilete}" alt="${v.name}">` : ""}
-                </article>
-            `;
-        });
-
-        // Legg rutenettet inn i seksjonen
-        seksjon.appendChild(rutenett);
-
-        // Legg seksjonen inn på nettsida
-        liste.appendChild(seksjon);
-    });
+    resultat.textContent = tal + " våpen";
+    if (tal === 0) {
+        resultat.textContent = "Ingen treff. Prøv eit anna søk.";
+    }
 }
 
-// Søkefunksjonen
-document.getElementById("sok").addEventListener("input", function() {
-
-    let soketekst = this.value.toLowerCase();
-
-    let resultat = alleVapen.filter(vapen =>
-        vapen.name.toLowerCase().includes(soketekst)
-    );
-
-    visVapen(resultat);
-});
+sok.addEventListener("input", visVapen);
+type.addEventListener("change", visVapen);
